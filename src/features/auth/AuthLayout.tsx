@@ -29,7 +29,7 @@ export function AuthLayout({ title, description, children }: {
             Tickets de clientes, correos por clasificar y seguimiento del equipo en un solo lugar.
           </p>
         </div>
-        <p className="absolute bottom-10 text-xs text-muted">Desarrollado por Bre4kerz, 2026</p>
+        <p className="absolute bottom-10 text-xs text-muted">Desarrollado por Federico Arredondo, 2026</p>
       </section>
 
       <main className="flex items-center justify-center px-4 py-10 sm:px-10">
@@ -57,7 +57,7 @@ export function AuthLayout({ title, description, children }: {
 
               {children}
 
-              <p className="mt-10 text-center text-xs text-muted lg:hidden">Desarrollado por Bre4kerz, 2026</p>
+              <p className="mt-10 text-center text-xs text-muted lg:hidden">Desarrollado por Federico Arredondo, 2026</p>
             </div>
           </BorderGlow>
         </LiquidGlass>
