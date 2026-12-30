@@ -1,0 +1,95 @@
+/* Banner de actividad (ActivityTicker.tsx). Una sola línea: etiqueta con punto
+   en vivo, la frase que rota (entra de abajo hacia arriba) y hace cuánto. */
+
+.activity-ticker { --ticker-color: rgb(var(--c-accent)); position: relative; display: flex; min-width: 0; align-items: center; gap: 12px; overflow: hidden; padding: 10px 16px; font-size: 13px; line-height: 20px; transition: box-shadow .4s ease; }
+.activity-ticker.is-queue { border-radius: 10px; border: 1px solid rgb(var(--c-line) / .8); background: rgb(var(--c-surface) / .55); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); }
+.activity-ticker.is-fresh { box-shadow: 0 0 0 1px color-mix(in srgb, var(--ticker-color) 45%, transparent), 0 0 18px -4px color-mix(in srgb, var(--ticker-color) 55%, transparent); }
+.activity-ticker:has(.kind-resolved) { --ticker-color: rgb(var(--c-ok)); }
+.activity-ticker:has(.kind-closed) { --ticker-color: rgb(var(--c-chart-closed)); }
+
+.activity-ticker-label { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 8px; padding-right: 12px; border-right: 1px solid rgb(var(--c-line) / .8); color: rgb(var(--c-muted)); font-weight: 600; }
+.activity-ticker-dot { position: relative; height: 7px; width: 7px; border-radius: 999px; background: var(--ticker-color); transition: background-color .4s ease; }
+.activity-ticker-dot::after { position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: activity-ticker-ping 2.2s ease-out infinite; content: ''; }
+@keyframes activity-ticker-ping { from { opacity: .7; transform: scale(1); } 80%, to { opacity: 0; transform: scale(2.8); } }
+
+.activity-ticker-viewport { min-width: 0; flex: 1 1 auto; }
+.activity-ticker-entry { display: flex; min-width: 0; align-items: center; gap: 8px; margin: 0; animation: activity-ticker-in .45s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes activity-ticker-in { from { opacity: 0; transform: translateY(70%); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+.activity-ticker-icon { height: 15px; width: 15px; flex: 0 0 auto; color: var(--ticker-color); }
+.activity-ticker-text { min-width: 0; overflow: hidden; color: rgb(var(--c-fg) / .85); text-overflow: ellipsis; white-space: nowrap; }
+.activity-ticker-text strong { color: rgb(var(--c-fg)); font-weight: 600; }
+.activity-ticker-text a { color: inherit; text-decoration: none; }
+.activity-ticker-text a:hover strong { color: var(--ticker-color); }
+.activity-ticker-note { color: rgb(var(--c-muted)); font-style: italic; }
+.activity-ticker-empty { color: rgb(var(--c-muted)); }
+.activity-ticker-time, .activity-ticker-count { flex: 0 0 auto; color: rgb(var(--c-muted)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.activity-ticker-count { opacity: .7; }
+
+/* Modo pantalla: se lee de lejos, mismo vidrio que las métricas. */
+.activity-ticker.is-wallboard { flex: 0 0 auto; gap: clamp(12px, 1.4vw, 24px); padding: clamp(8px, 1.4vh, 16px) clamp(14px, 1.4vw, 24px); border: 1px solid rgba(255, 255, 255, .09); border-radius: 10px; background: rgb(10 14 20 / .6); -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); }
+.activity-ticker.is-wallboard.is-fresh { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 0 0 1px color-mix(in srgb, var(--ticker-color) 50%, transparent), 0 0 28px -6px var(--ticker-color); }
+.activity-ticker.is-wallboard { font-size: clamp(1rem, 2.3vh, 1.7rem); line-height: 1.4; }
+.activity-ticker.is-wallboard .activity-ticker-label { gap: 12px; padding-right: clamp(12px, 1.4vw, 24px); border-right-color: rgba(255, 255, 255, .12); }
+.activity-ticker.is-wallboard .activity-ticker-dot { height: 10px; width: 10px; }
+.activity-ticker.is-wallboard .activity-ticker-entry { gap: 12px; }
+.activity-ticker.is-wallboard .activity-ticker-icon { height: 1.2em; width: 1.2em; }
+.wallboard.is-light .activity-ticker.is-wallboard { background: rgb(22 27 34 / .9); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.wallboard.is-light .activity-ticker-dot::after { animation: none; }
+
+/* Color por tipo, compartido por el banner (vía :has) y el aviso emergente. */
+.kind-created { --ticker-color: rgb(var(--c-accent)); }
+.kind-resolved { --ticker-color: rgb(var(--c-ok)); }
+.kind-closed { --ticker-color: rgb(var(--c-chart-closed)); }
+
+/* Contenedor: el aviso flota debajo del banner, por encima de lo que siga
+   (en el modo pantalla, por encima de la lista: contra
+   `.wallboard > :not(.wallboard-backdrop)` gana por el `div`, sin depender del orden de carga). */
+.activity-ticker-wrap, .wallboard > div.activity-ticker-wrap { position: relative; z-index: 5; flex: 0 0 auto; }
+
+/* Algo acaba de pasar: el banner da un "pop" con destello de su color. */
+.activity-ticker.is-popping { animation: activity-ticker-pop .7s cubic-bezier(.2, .9, .3, 1.3) both; }
+@keyframes activity-ticker-pop {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--ticker-color) 70%, transparent); }
+  35% { transform: scale(1.012); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ticker-color) 35%, transparent), 0 0 30px -2px var(--ticker-color); }
+  100% { transform: scale(1); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ticker-color) 45%, transparent), 0 0 18px -4px color-mix(in srgb, var(--ticker-color) 55%, transparent); }
+}
+
+.activity-toast { position: absolute; top: calc(100% + 10px); right: 0; display: flex; width: min(440px, 100%); align-items: flex-start; gap: 12px; padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--ticker-color) 45%, rgb(var(--c-line))); border-radius: 12px; background: rgb(var(--c-surface) / .88); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); box-shadow: 0 18px 40px -12px rgb(var(--c-shadow) / .55), 0 0 26px -8px var(--ticker-color); font-size: 13px; line-height: 20px; transform-origin: top right; animation: activity-toast-life 6s cubic-bezier(.2, .9, .3, 1.25) both; }
+/* Entra con rebote, se queda y se desvanece al final (dura lo mismo que POP_MS). */
+@keyframes activity-toast-life {
+  0% { opacity: 0; transform: translateY(-8px) scale(.85); }
+  6% { opacity: 1; transform: translateY(0) scale(1.04); }
+  10% { transform: scale(1); }
+  92% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-4px) scale(.97); }
+}
+.activity-toast-icon { display: inline-flex; height: 32px; width: 32px; flex: 0 0 auto; align-items: center; justify-content: center; border-radius: 999px; background: color-mix(in srgb, var(--ticker-color) 18%, transparent); color: var(--ticker-color); }
+.activity-toast-icon svg { height: 17px; width: 17px; }
+.activity-toast-body { min-width: 0; flex: 1 1 auto; }
+.activity-toast-body p { margin: 0; }
+.activity-toast-when { color: var(--ticker-color); font-size: 11.5px; font-weight: 600; }
+.activity-toast-text { color: rgb(var(--c-fg) / .9); }
+.activity-toast-text strong { color: rgb(var(--c-fg)); font-weight: 600; }
+.activity-toast-text a { color: inherit; text-decoration: none; }
+.activity-toast-text a:hover strong { color: var(--ticker-color); }
+.activity-toast-body .activity-toast-note { display: -webkit-box; overflow: hidden; margin-top: 2px; color: rgb(var(--c-muted)); font-style: italic; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.activity-toast-close { display: inline-flex; height: 24px; width: 24px; flex: 0 0 auto; align-items: center; justify-content: center; border-radius: 6px; color: rgb(var(--c-muted)); }
+.activity-toast-close:hover { background: rgb(var(--c-fg) / .08); color: rgb(var(--c-fg)); }
+
+/* Aviso de asignación (AssignmentToast): flota sobre cualquier pantalla, bajo
+   la barra superior, y dura más (es para mí, no hay que perderlo). */
+.kind-assigned { --ticker-color: rgb(var(--c-orange)); }
+.activity-toast.is-floating { position: fixed; top: 68px; right: 16px; z-index: 35; width: min(400px, calc(100vw - 32px)); animation-duration: 10s; }
+.activity-toast.is-floating .activity-toast-note { font-style: normal; }
+
+/* Modo pantalla: el aviso se lee de lejos y no lleva botón (nadie la toca). */
+.wallboard .activity-toast { width: min(720px, 70%); gap: 18px; padding: clamp(14px, 2vh, 24px) clamp(16px, 1.6vw, 28px); background: rgb(10 14 20 / .85); font-size: clamp(1.05rem, 2.4vh, 1.8rem); line-height: 1.35; }
+.wallboard .activity-toast-icon { height: 2.2em; width: 2.2em; }
+.wallboard .activity-toast-icon svg { height: 1.2em; width: 1.2em; }
+.wallboard .activity-toast-when { font-size: .7em; }
+.wallboard .activity-toast-close { display: none; }
+.wallboard.is-light .activity-toast { background: rgb(22 27 34 / .96); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .activity-ticker-entry, .activity-ticker-dot::after, .activity-ticker.is-popping, .activity-toast { animation: none; }
+}

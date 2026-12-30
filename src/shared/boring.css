@@ -1,0 +1,65 @@
+/* Interfaz anterior: fondo gris, tarjetas blancas planas y menú lateral oscuro. */
+html[data-boring]:root {
+  color-scheme: light;
+  --c-bg: 238 238 238;
+  --c-surface: 255 255 255;
+  --c-raised: 238 240 243;
+  --c-line: 221 221 221;
+  --c-line-strong: 150 160 170;
+  --c-fg: 34 34 34;
+  --c-muted: 85 102 119;
+  --c-accent: 44 91 232;
+  --c-on-accent: 255 255 255;
+  --c-ok: 11 121 107;
+  --c-warn: 163 95 0;
+  --c-danger: 185 28 28;
+  --c-on-danger: 255 255 255;
+  --c-shadow: 19 33 42;
+  --c-blue: 44 91 232;
+  --c-teal: 13 128 115;
+  --c-violet: 109 77 214;
+  --c-orange: 194 84 12;
+  --c-chart-danger: 191 51 64;
+  --c-chart-warn: 181 125 20;
+  --c-chart-neutral: 125 144 156;
+  --c-chart-created: 44 91 232;
+  --c-chart-closed: 125 144 156;
+}
+
+html[data-boring] :is(.glass, .panel, .glass-strong, .liquid-glass, .menu) {
+  background: rgb(var(--c-surface));
+  border: 1px solid rgb(var(--c-line));
+  border-radius: 6px;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-boring] .liquid-glass__tint { display: none; }
+html[data-boring] .glass-bar {
+  background: rgb(var(--c-surface));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-boring] aside.glass-bar {
+  --c-bg: 43 48 56;
+  --c-surface: 43 48 56;
+  --c-raised: 60 67 78;
+  --c-line: 67 74 85;
+  --c-fg: 255 255 255;
+  --c-muted: 160 174 188;
+  --c-accent: 122 160 255;
+  color: rgb(var(--c-fg));
+}
+html[data-boring] aside.glass-bar [aria-current='page'] { background: #2c5be8; color: #fff; }
+html[data-boring] aside.glass-bar [aria-current='page'] * { color: #fff; }
+
+html[data-boring] .boring-btn { background: rgb(44 91 232 / 0.14); box-shadow: inset 0 0 0 1px rgb(44 91 232 / 0.6); }
+
+html[data-boring] .glass-backdrop,
+html[data-boring] :is(button, a) > canvas,
+html[data-boring] :is(.glass, .panel)::before,
+/* Solo los brillos: el contenido de la tarjeta (p. ej. el login) también usa z-[1]. */
+html[data-boring] .liquid-glass .absolute[class*='z-[1]'] { display: none; }
+html[data-boring] body { font-family: Roboto, 'Segoe UI', Arial, sans-serif; }
+html[data-boring] :is(.ticket-widget, .age-tint) { background-image: none; }
