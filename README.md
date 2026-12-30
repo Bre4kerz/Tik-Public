@@ -2,6 +2,34 @@
 
 Aplicación independiente para registrar y dar seguimiento a solicitudes de soporte recibidas por correo. Comparte el proyecto de Supabase, las cuentas de `auth.users` y el catálogo `cmdb_clients` con DS Services Dashboard, pero mantiene tablas, permisos y RLS propios bajo el prefijo `support_`.
 
+## Capturas
+
+Todos los datos de las capturas son inventados: empresas, personas, correos e IP.
+
+**Cola de tickets:** correos por clasificar, filtros y tickets activos.
+
+![Cola de tickets](docs/capturas/cola.jpg)
+
+**Detalle del ticket:** conversación, notas internas y recomendación.
+
+![Detalle del ticket](docs/capturas/ticket.jpg)
+
+**Mis tickets:** lo asignado a cada persona, lo más urgente primero.
+
+![Mis tickets](docs/capturas/mis-tickets.jpg)
+
+**Indicadores:** tiempos de atención y flujo de tickets.
+
+![Indicadores](docs/capturas/indicadores.jpg)
+
+**Modo pantalla:** vista para el televisor del equipo.
+
+![Modo pantalla](docs/capturas/pantalla.jpg)
+
+**En el celular**
+
+<img src="docs/capturas/celular.jpg" alt="Vista en el celular" width="300">
+
 ## Alcance del MVP
 
 - Alta manual de tickets desde un correo recibido.
