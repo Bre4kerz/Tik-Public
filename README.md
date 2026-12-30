@@ -150,3 +150,8 @@ Nginx incluye fallback a `index.html` para enlaces directos como `/tickets/:id`.
 4. Agregar SLA, categorías, colas, notificaciones y reportes.
 
 Los refresh tokens de Microsoft deberán permanecer cifrados exclusivamente del lado servidor; no deben guardarse en `localStorage` ni en tablas consultables desde el navegador.
+
+## Licencia
+
+[MIT](LICENSE). Algunas piezas visuales son de terceros y conservan su licencia:
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
